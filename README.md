@@ -1,29 +1,25 @@
-# Equitable Access to Urban Heat Adaptation Infrastructure and Heat Vulnerability in New York City
+# Mapping Heat Vulnerability and Cooling Gaps in NYC
 
-## Project Overview
+Where in my city do high temperatures, social vulnerability, and limited cooling resources overlap? I built an eight-stage Python workflow to put those layers on the same neighborhood map. The Bronx had the highest mean composite score in the [borough summary](Outputs/Statistics/borough_summary.csv), about 0.86. That number describes its position on this index. It is not an 86% chance of heat illness.
 
-This research examines how equitable access to urban heat adaptation infrastructure influences heat vulnerability in historically underserved neighborhoods of New York City.
+[Open the index map](Outputs/Figures/chvi.png) or [compare the three components](Outputs/Figures/chvi_component_scatter.png). The separate views matter because two neighborhoods can get a similar score for different reasons.
 
-### Methodology
+## How I built the index
 
-**Composite Heat Vulnerability Index (CHVI):**
-- **Heat Exposure**: Measured using Wet Bulb Globe Temperature using simplified Steadman WBGT formula (0.567*T + 0.393*ea + 3.94)
-- **Social Vulnerability**: CDC's Social Vulnerability Index (SVI) to measure community susceptibility to heat-related health impacts
-- **Adaptive Capacity**: Access to cooling centers, green spaces, and urban design factors
+I joined NYC neighborhood boundaries to modeled heat estimates, CDC social vulnerability data, and local cooling and green infrastructure. I scaled heat, vulnerability, and the inverse of adaptive capacity, then averaged the three with equal weights. The [neighborhood results](Outputs/Statistics/neighborhood_summary.csv) include the component values so you can see what went into each score.
 
-### Code
-Run in this order:
-1. **00_Initialization.py** - Setup project structure
-2. **01_Preprocessing.py** - Clean and standardize spatial data
-3. **02_DataImport.py** - Load all datasets
-4. **03_WbgtCalculation.py** - Calculate heat exposure metrics
-5. **04_AdaptiveCapacity.py** - Measure infrastructure access
-6. **05_CompositeHeatVulnerabilityIndex.py** - Compute social vulnerability
-7. **06_Visualization.py** - Create maps and figures
-8. **07_SummaryStatistics.py** - Generate final statistics and disparity analysis
-9. **08_SummaryStatistics.ipynb** - Generate SVI on NYC map
+The heat layer uses simulated neighborhood estimates from coarser inputs. Neighborhoods in a borough share its social vulnerability value. Facility density also leaves out walking time, opening hours, and capacity. I would want to check those before using a score to argue for a particular cooling site.
 
-### Data Availability
+## Follow the code
+
+Run the numbered scripts from the repository root in order. Check local paths in the scripts and [configuration](config.json) first. Some point to the original Windows checkout.
+
+1. [Initialize](00_Initialization.py), [clean the geographies](01_Preprocessing.py), and [import the data](02_DataImport.py).
+2. [Estimate heat](03_WbgtCalculation_.py) and [calculate infrastructure density](04_AdaptiveCapacity.py).
+3. [Build the composite index](05_CompositeHeatVulnerabilityIndex.py), [draw the maps](06_Visualization.py), and [summarize the results](07_SummaryStatistics.py).
+4. [Additional exploration](08_Extra.ipynb) is separate from the eight scripts.
+
+## Data sources
 
 - [2020 Census Tracts Shapefile from NYC Department of City Planning](https://www.nyc.gov/content/planning/pages/resources/datasets/census-tracts)
 - [2020 Neighborhood Tabulation Areas (NTAs) Shapefile from NYC Department of City Planning](https://www.nyc.gov/content/planning/pages/resources/datasets/neighborhood-tabulation)
